@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aesthetic Background Color Changer 🌈</title>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(120deg, #a1c4fd, #c2e9fb);
+      background-size: 200% 200%;
+      animation: gradientFlow 8s ease infinite;
+      transition: background 1s ease;
+    }
+
+    /* Smooth gradient motion animation */
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Stylish button */
+    button {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      border: none;
+      padding: 18px 45px;
+      border-radius: 50px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Floating circles for aesthetic background */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      animation: float 10s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.1); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    /* Random moving particles */
+    .circle:nth-child(1) { width: 100px; height: 100px; top: 20%; left: 15%; animation-delay: 1s; }
+    .circle:nth-child(2) { width: 80px; height: 80px; top: 60%; left: 70%; animation-delay: 2s; }
+    .circle:nth-child(3) { width: 120px; height: 120px; top: 40%; left: 50%; animation-delay: 3s; }
+  </style>
+</head>
+<body>
+
+  <!-- Floating background particles -->
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+
+  <!-- Button -->
+  <button id="colorButton">Change Background ✨</button>
+
+  <!-- JavaScript -->
+  <script>
+    // Function to generate random hex color
+    function getRandomColor() {
+      const letters = '0123456789ABCDEF';
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    // Get the button
+    const button = document.getElementById('colorButton');
+
+    // On click, change gradient color smoothly
+    button.addEventListener('click', function() {
+      const color1 = getRandomColor();
+      const color2 = getRandomColor();
+
+      // Apply a new gradient with animation
+      document.body.style.background = `linear-gradient(120deg, ${color1}, ${color2})`;
+      document.body.style.backgroundSize = "200% 200%";
+      document.body.style.animation = "gradientFlow 8s ease infinite";
+    });
+  </script>
+
+</body>
+</html>
